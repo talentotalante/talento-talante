@@ -1,0 +1,967 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2775.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Zapf Dingbats'}
+    span.s2 {font: 12.0px 'Lucida Grande'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Talento Talante — Recursos Humanos sin tanto scroll&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Playfair+Display:ital,wght@0,700;0,900;1,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--paper-bg: #FAF7F0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--paper-card: #FFFDF9;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--ink-black: #18181B;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--tt-red: #D91E18;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>html {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scroll-behavior: smooth;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scroll-padding-top: 96px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--paper-bg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Plus Jakarta Sans', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1px, transparent 0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-size: 22px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.font-serif-editorial {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Playfair Display', Georgia, serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.font-hand {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Caveat', cursive;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.scrap-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--paper-card);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 5px 5px 0px var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.18s ease, box-shadow 0.18s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.scrap-card:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translate(-2px, -2px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 7px 7px 0px var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.scrap-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 3px 3px 0px var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.scrap-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translate(-1px, -1px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 4px 4px 0px var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.scrap-btn:active {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translate(2px, 2px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 1px 1px 0px var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.washi-tape {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 84px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: -9px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(-50%) rotate(-2deg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(254, 240, 138, 0.85);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left: 1px dashed rgba(24, 24, 27, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-right: 1px dashed rgba(24, 24, 27, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 1px 2px rgba(0,0,0,0.08);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.washi-tape.red {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(248, 113, 113, 0.55);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(-50%) rotate(2.5deg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.washi-tape.mint {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(110, 231, 183, 0.65);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(-50%) rotate(-1.5deg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stamp-badge {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid var(--tt-red);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--tt-red);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: rotate(-3deg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Safe scroll &amp; top-spacing for modals so the header/title is never clipped */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-backdrop {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>inset: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 60;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(24, 24, 27, 0.68);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(2px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>-webkit-overflow-scrolling: touch;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 28px 16px 40px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-backdrop.open {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-panel {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 16px auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 46rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--paper-card);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2.5px solid var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 8px 8px 0px var(--ink-black);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-height: calc(100vh - 64px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="min-h-screen flex flex-col"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Top Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur border-b-2 border-zinc-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#top" class="flex items-center gap-3 group min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-12 h-12 sm:w-14 sm:h-14 border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] overflow-hidden shrink-0 bg-[#FBF9ED]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;img src="data:image/jpeg;base64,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" alt="Logo Talento Talante TT" class="w-full h-full object-cover" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="font-serif-editorial font-black text-xl sm:text-2xl leading-none tracking-tight text-zinc-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Talento &lt;span class="text-[#D91E18]"&gt;Talante&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs sm:text-sm font-medium text-zinc-600 mt-1 truncate"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Recursos Humanos sin tanto scroll</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;nav class="hidden md:flex items-center gap-5 text-sm font-bold text-zinc-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#articulos" class="hover:text-[#D91E18] transition-colors"&gt;Artículos&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#memes" class="hover:text-[#D91E18] transition-colors"&gt;Memes&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#termometro" class="hover:text-[#D91E18] transition-colors"&gt;Termómetro&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="#confesiones" class="hover:text-[#D91E18] transition-colors"&gt;Confesiones&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#newsletter" class="scrap-btn bg-[#D91E18] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-sm shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Newsletter</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-14"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Hero / Featured Article --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="featured-section" class="relative pt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="featured-container"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Filter &amp; Search Bar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="articulos" class="space-y-6 scroll-mt-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b-2 border-zinc-900 pb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="stamp-badge text-[11px] px-2.5 py-0.5 mb-2"&gt;Recortes &amp;amp; Actualidad&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="font-serif-editorial font-black text-2xl sm:text-3xl text-zinc-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Lo que se cuece en RRHH en España</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-full lg:w-72"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">            </span>id="search-input"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type="search"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>placeholder="Buscar artículo, ley o meme..."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="w-full px-3.5 py-2 text-sm bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] focus:outline-none focus:border-[#D91E18]"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="category-tabs" class="flex flex-wrap gap-2.5"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 pt-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Memes Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="memes" class="space-y-6 scroll-mt-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-end justify-between border-b-2 border-zinc-900 pb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="font-hand text-2xl text-[#D91E18] font-bold"&gt;¡Directo desde la máquina de café!&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="font-serif-editorial font-black text-2xl sm:text-3xl text-zinc-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Memes de Oficina</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="memes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 pt-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Interactive Poll + Confessions Split --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- LinkedIn Buzzword Poll --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="termometro" class="lg:col-span-5 scrap-card p-6 relative scroll-mt-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="washi-tape red"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stamp-badge text-[11px] px-2 py-0.5 mb-2"&gt;Encuesta Exprés&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="font-serif-editorial font-black text-xl sm:text-2xl text-zinc-900 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>El Termómetro de LinkedIn</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-sm text-zinc-600 mb-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>¿Qué frase corporativa en España te hace girar los ojos más rápido esta semana?</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="poll-options" class="space-y-3"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="poll-total" class="text-xs font-semibold text-zinc-500 mt-4"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Anonymous HR Confessions Wall --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="confesiones" class="lg:col-span-7 scrap-card p-6 relative scroll-mt-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="washi-tape mint"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stamp-badge text-[11px] px-2 py-0.5 mb-2"&gt;Anónimo &amp;amp; Sin Filtro&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="font-serif-editorial font-black text-xl sm:text-2xl text-zinc-900 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Muro de Confesiones RRHH</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-sm text-zinc-600 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Deja tu nota pegada en el corcho sobre entrevistas, políticas internas o reuniones eternas.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;form id="confession-form" class="flex flex-col sm:flex-row gap-2.5 mb-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">            </span>id="confession-input"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type="text"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>maxlength="160"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>required</p>
+<p class="p1"><span class="Apple-converted-space">            </span>placeholder="Ej: Nos pidieron volver a la oficina para 'sinergias' y nadie habla..."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="flex-1 px-3.5 py-2 text-sm bg-white border-2 border-zinc-900 focus:outline-none focus:border-[#D91E18]"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type="submit"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="scrap-btn bg-zinc-900 text-white text-sm font-bold px-4 py-2 shrink-0"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Pegar nota</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="confessions-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Newsletter Box --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="newsletter" class="scrap-card p-6 sm:p-8 relative bg-[#FFF9EC] scroll-mt-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="washi-tape"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="max-w-2xl mx-auto text-center space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stamp-badge text-[11px] px-2.5 py-0.5"&gt;Resumen Semanal&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="font-serif-editorial font-black text-2xl sm:text-3xl text-zinc-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Recursos Humanos sin tanto scroll, directo a tu bandeja</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-sm text-zinc-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Una vez a la semana te enviamos lo más relevante de empleo y RRHH en España, sin humo ni ladrillos de 3.000 palabras.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 pt-2 max-w-md mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">            </span>id="newsletter-email"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type="email"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>required</p>
+<p class="p1"><span class="Apple-converted-space">            </span>placeholder="tu.correo@empresa.es"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="flex-1 px-3.5 py-2.5 text-sm bg-white border-2 border-zinc-900 focus:outline-none focus:border-[#D91E18]"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type="submit"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="scrap-btn bg-[#D91E18] text-white text-sm font-bold px-5 py-2.5 shrink-0"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Apuntarme</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="newsletter-msg" class="text-xs font-bold text-emerald-700 min-h-[1rem]"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Footer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer class="border-t-2 border-zinc-900 bg-[#F4EFE4] py-8 px-4 sm:px-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id="footer-tt-logo"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title="Doble clic para abrir ajustes internos"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>class="w-10 h-10 border-2 border-zinc-900 overflow-hidden cursor-pointer bg-[#FBF9ED]"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;img src="data:image/jpeg;base64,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" alt="TT" class="w-full h-full object-cover" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="font-serif-editorial font-black text-base text-zinc-900"&gt;Talento Talante&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-xs text-zinc-600"&gt;Recursos Humanos sin tanto scroll&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-xs text-zinc-600 text-center sm:text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Hecho en España con recortes, café y sentido común laboral.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Article Reader Modal (generous top margin so the title/badge is never clipped) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-panel p-6 sm:p-8 pt-8 sm:pt-9"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-start justify-between gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="modal-category" class="stamp-badge text-[11px] px-2.5 py-0.5"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="modal-meta" class="text-xs font-semibold text-zinc-500"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id="close-article-modal"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>type="button"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>aria-label="Cerrar artículo"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>class="scrap-btn bg-white text-zinc-900 font-bold text-sm px-3 py-1.5 shrink-0"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span><span class="s1">✕</span> Cerrar</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 id="modal-title" class="font-serif-editorial font-black text-2xl sm:text-3xl text-zinc-900 leading-snug mb-4"&gt;&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="modal-media" class="mb-5 hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;img id="modal-image" src="" alt="" class="w-full max-h-80 object-cover border-2 border-zinc-900" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="modal-meme-caption" class="font-hand text-xl text-zinc-800 mt-2 hidden"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="modal-body" class="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-800"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Hidden Admin Modal (only for editors via #admin, ?admin=1, Ctrl/Cmd+Shift+E, or double-click footer TT) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="admin-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-panel p-6 sm:p-8 pt-8 sm:pt-9"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-start justify-between gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="stamp-badge text-[11px] px-2 py-0.5 mb-1"&gt;Panel Editorial Privado&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 id="admin-title" class="font-serif-editorial font-black text-2xl text-zinc-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Conectar Google Sheet (CSV)</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id="close-admin-modal"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>type="button"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>class="scrap-btn bg-white text-zinc-900 font-bold text-sm px-3 py-1.5 shrink-0"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span><span class="s1">✕</span> Cerrar</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="text-sm text-zinc-600 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Pega aquí la URL pública en formato &lt;strong&gt;CSV&lt;/strong&gt; de tu pestaña &lt;code&gt;Articulos&lt;/code&gt; en Google Sheets.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label for="sheet-url-input" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Enlace CSV publicado de Google Sheets</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">            </span>id="sheet-url-input"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type="url"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=0&amp;single=true&amp;output=csv"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="w-full px-3.5 py-2 text-sm bg-white border-2 border-zinc-900 focus:outline-none focus:border-[#D91E18]"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-wrap gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="save-sheet-btn" type="button" class="scrap-btn bg-[#D91E18] text-white text-sm font-bold px-4 py-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Guardar y Sincronizar</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="copy-code-btn" type="button" class="scrap-btn bg-zinc-900 text-white text-sm font-bold px-4 py-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Copiar línea DEFAULT_SHEET_CSV_URL</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="reset-demo-btn" type="button" class="scrap-btn bg-white text-zinc-800 text-sm font-bold px-4 py-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Restaurar ejemplos</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="admin-status" class="text-xs font-semibold text-zinc-700"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Paste your published Google Sheets CSV URL below for all visitors:</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const DEFAULT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTIrqDAzhLHhO71QGSp77uvSoiKvCv0c0c7mUEqfEoYR-1_haO2uqfMSu4DNgS7q9UWin_Q4-QOLeh/pubhtml";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_SHEET_KEY = "tt_sheet_csv_url_v1";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const CATEGORIES = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Todos",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Tendencias RRHH",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Noticias y Leyes",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Memes de Oficina",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Cultura Corporativa"</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const SAMPLE_ARTICLES = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: "1",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>estado: "Publicado",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>titulo: "La jornada de 37,5 horas en España: ¿reforma histórica o más reuniones de 'seguimiento'?",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>categoria: "Noticias y Leyes",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fecha: "2026-11-18",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tiempo_lectura: "4 min",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>autor: "Lucía Mendoza",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>extracto: "Analizamos qué cambia realmente en los convenios españoles y por qué tu jefe sigue mandando audios a las 20:15.",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>contenido: "El debate sobre la reducción de la jornada laboral a 37,5 horas semanales en España ya es el tema estrella en cada pausa del café.\n\nMientras los equipos de Personas intentan cuadrar turnos, registro horario y convenios sectoriales, la realidad diaria en muchas oficinas sigue marcada por reuniones de 45 minutos que podrían resolverse en dos líneas.\n\nReducir horas sobre el papel es un paso; cambiar la cultura de presencialismo y respuesta inmediata es el verdadero reto.",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>imagen_url: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=900&amp;q=80",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pie_meme: "",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>destacado: "Sí"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: "2",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>estado: "Publicado",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>titulo: "Cuando la oferta pone 'salario competitivo' y 'ambiente dinámico'",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>categoria: "Memes de Oficina",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fecha: "2026-11-16",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tiempo_lectura: "1 min",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>autor: "Equipo TT",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>extracto: "Traducción simultánea del español corporativo al castellano de toda la vida.",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>contenido: "Todos hemos leído esa oferta en portales de empleo o LinkedIn: perfil camaleónico, alta tolerancia al estrés y salario competitivo según valía.\n\nSpoiler: el salario compite contra el alquiler y el carro de la compra, y suele ir perdiendo.",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>imagen_url: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=80",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pie_meme: "POV: Te ponen fruta los martes en vez de revisar el IPC",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>destacado: "No"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: "3",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>estado: "Publicado",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>titulo: "El 'Quiet Vacationing' en Madrid y Barcelona: cómo no perder el hilo en híbrido",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>categoria: "Tendencias RRHH",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fecha: "2026-11-12",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tiempo_lectura: "5 min",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>autor: "Carlos Navarro",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>extracto: "Trabajar desde otro sitio sin avisar refleja falta de confianza o políticas rígidas mal explicadas.",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>contenido: "El modelo híbrido en España vive un tira y afloja constante entre la vuelta a la oficina y la flexibilidad real.\n\nCuando las políticas de trabajo remoto son confusas o desconfiadas, aparecen atajos silenciosos. Las empresas que miden entregables y claridad ganan mucho más terreno que las que vigilan el estado en verde.",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>imagen_url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=900&amp;q=80",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pie_meme: "Estado: 'En reunión interna' · Ubicación real: con el portátil en el bar de la esquina",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>destacado: "No"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: "4",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>estado: "Publicado",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>titulo: "Onboarding de verdad: por qué el primer mes decide si alguien se queda un año",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>categoria: "Cultura Corporativa",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fecha: "2026-11-08",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tiempo_lectura: "4 min",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>autor: "Sofía Ortega",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>extracto: "Un portátil sin accesos el lunes por la mañana es el peor estreno posible para cualquier fichaje.",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>contenido: "La selección termina cuando se firma el contrato, pero la experiencia de empleado empieza de verdad el primer día.\n\nUn buen onboarding en España no necesita dinámicas forzadas: basta con tener las herramientas listas, un mapa claro de quién hace qué y espacio para preguntar sin miedo.",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>imagen_url: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&amp;fit=crop&amp;w=900&amp;q=80",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pie_meme: "Día 1: 'Aquí tienes tu usuario'. Día 4: 'Todavía no me deja entrar al correo'",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>destacado: "No"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const POLL_ITEMS = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: "p1", label: "“Somos una familia” (justo antes de pedir horas extra)", votes: 48 },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: "p2", label: "“Salario competitivo según valía” (sin rango salarial)", votes: 63 },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: "p3", label: "“¿Hacemos un sync rápido?” (reunión de 40 min sin agenda)", votes: 39 },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: "p4", label: "“Cultura agile / disruptive / win-win” en un correo de tres líneas", votes: 27 }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const INITIAL_CONFESSIONS = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Nos convocaron a una 'town hall' de 50 minutos para decirnos que apretáramos el cinturón sin dar un solo dato nuevo.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"Llevo tres meses intentando que aprueben una plantilla de entrevista estructurada para no improvisar.",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"El café de la oficina es peor cada trimestre, pero el cartel de 'Bienestar laboral' brilla como el primer día."</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let articles = [...SAMPLE_ARTICLES];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let activeCategory = "Todos";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let searchQuery = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let votedPollId = localStorage.getItem("tt_poll_vote") || null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let pollData = JSON.parse(localStorage.getItem("tt_poll_data") || "null") || POLL_ITEMS;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let confessions = JSON.parse(localStorage.getItem("tt_confessions") || "null") || INITIAL_CONFESSIONS;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(str) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return String(str || "")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&amp;/g, "&amp;amp;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&lt;/g, "&amp;lt;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&gt;/g, "&amp;gt;")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/"/g, "&amp;quot;");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function parseCSV(text) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rows = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let row = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let field = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let inQuotes = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; text.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const char = text[i];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const next = text[i + 1];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (inQuotes) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (char === '"' &amp;&amp; next === '"') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>field += '"';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>i++;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (char === '"') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>inQuotes = false;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>field += char;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (char === '"') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>inQuotes = true;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (char === ",") {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>row.push(field);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>field = "";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (char === "\r" &amp;&amp; next === "\n") {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>row.push(field);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows.push(row);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>row = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>field = "";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>i++;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (char === "\n" || char === "\r") {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>row.push(field);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows.push(row);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>row = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>field = "";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>field += char;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (field.length &gt; 0 || row.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.push(field);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rows.push(row);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return rows;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function mapSheetRowsToArticles(rows) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!rows || rows.length &lt; 2) return [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const headers = rows[0].map(h =&gt; h.trim().toLowerCase());</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const idx = name =&gt; headers.indexOf(name);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return rows.slice(1)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(r =&gt; r.some(cell =&gt; String(cell || "").trim() !== ""))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map((r, i) =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: String(r[idx("id")] || i + 1).trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>estado: String(r[idx("estado")] || "Publicado").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>titulo: String(r[idx("titulo")] || "").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>categoria: String(r[idx("categoria")] || "Tendencias RRHH").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>fecha: String(r[idx("fecha")] || "").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tiempo_lectura: String(r[idx("tiempo_lectura")] || "3 min").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>autor: String(r[idx("autor")] || "Redacción TT").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>extracto: String(r[idx("extracto")] || "").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>contenido: String(r[idx("contenido")] || "").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>imagen_url: String(r[idx("imagen_url")] || "").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pie_meme: String(r[idx("pie_meme")] || "").trim(),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>destacado: String(r[idx("destacado")] || "No").trim()</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(a =&gt; a.estado.toLowerCase() === "publicado" &amp;&amp; a.titulo);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function syncGoogleSheet(url) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const targetUrl = (url || "").trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!targetUrl) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const res = await fetch(targetUrl);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!res.ok) throw new Error("No se pudo leer el CSV (" + res.status + ")");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const csvText = await res.text();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rows = parseCSV(csvText);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const mapped = mapSheetRowsToArticles(rows);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (mapped.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>articles = mapped;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderAllContent();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getFilteredArticles() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return articles.filter(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const matchesCat = activeCategory === "Todos" || item.categoria === activeCategory;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const q = searchQuery.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const matchesQuery = !q ||</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.titulo.toLowerCase().includes(q) ||</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.extracto.toLowerCase().includes(q) ||</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.autor.toLowerCase().includes(q) ||</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.categoria.toLowerCase().includes(q);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return matchesCat &amp;&amp; matchesQuery;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderFeatured() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById("featured-container");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const featured = articles.find(a =&gt; a.destacado.toLowerCase() === "sí" || a.destacado.toLowerCase() === "si") || articles[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!featured) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;article class="scrap-card p-5 sm:p-8 relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="washi-tape"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="lg:col-span-7 space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-wrap items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="stamp-badge text-[11px] px-2.5 py-0.5"&gt;Destacado&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-xs font-bold uppercase tracking-wider text-zinc-600"&gt;${escapeHtml(featured.categoria)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-xs text-zinc-500"&gt;· ${escapeHtml(featured.tiempo_lectura)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="font-serif-editorial font-black text-2xl sm:text-4xl text-zinc-900 leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${escapeHtml(featured.titulo)}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm sm:text-base text-zinc-700 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${escapeHtml(featured.extracto)}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="pt-2 flex flex-wrap items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type="button"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>onclick="openArticleModal('${escapeHtml(featured.id)}')"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>class="scrap-btn bg-[#D91E18] text-white text-sm font-bold px-4 py-2"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Leer artículo completo <span class="s2">→</span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-xs font-semibold text-zinc-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Por ${escapeHtml(featured.autor)}${featured.fecha ? " · " + escapeHtml(featured.fecha) : ""}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${featured.imagen_url ? `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="lg:col-span-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="border-2 border-zinc-900 bg-white p-2 rotate-1 shadow-[4px_4px_0px_#18181B]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;img</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>src="${escapeHtml(featured.imagen_url)}"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>alt="${escapeHtml(featured.titulo)}"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>class="w-full h-56 sm:h-64 object-cover"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${featured.pie_meme ? `&lt;p class="font-hand text-xl text-zinc-800 pt-2 px-1"&gt;${escapeHtml(featured.pie_meme)}&lt;/p&gt;` : ""}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>` : ""}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderCategoryTabs() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tabsEl = document.getElementById("category-tabs");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tabsEl.innerHTML = CATEGORIES.map(cat =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const active = cat === activeCategory;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type="button"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onclick="selectCategory('${escapeHtml(cat)}')"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="scrap-btn text-xs sm:text-sm font-bold px-3.5 py-1.5 ${active ? "bg-zinc-900 text-white" : "bg-white text-zinc-800"}"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${escapeHtml(cat)}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join("");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectCategory(cat) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>activeCategory = cat;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCategoryTabs();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderArticlesGrid();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderArticlesGrid() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const grid = document.getElementById("articles-grid");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const list = getFilteredArticles();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (list.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grid.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="col-span-full scrap-card p-8 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="font-serif-editorial font-bold text-lg text-zinc-900"&gt;No hay recortes con ese filtro&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-zinc-600 mt-1"&gt;Prueba otra categoría o limpia la búsqueda.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid.innerHTML = list.map((item, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tiltClass = idx % 3 === 0 ? "-rotate-[0.6deg]" : idx % 3 === 1 ? "rotate-[0.6deg]" : "rotate-0";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;article class="scrap-card p-5 relative flex flex-col justify-between ${tiltClass}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${item.imagen_url ? `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="border-2 border-zinc-900 mb-4 overflow-hidden bg-zinc-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;img</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>src="${escapeHtml(item.imagen_url)}"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>alt="${escapeHtml(item.titulo)}"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="w-full h-44 object-cover"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>` : ""}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex items-center justify-between gap-2 text-xs font-bold text-[#D91E18] uppercase tracking-wider mb-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;${escapeHtml(item.categoria)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-zinc-500 font-semibold normal-case"&gt;${escapeHtml(item.tiempo_lectura)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h3 class="font-serif-editorial font-black text-xl text-zinc-900 leading-snug mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${escapeHtml(item.titulo)}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p class="text-sm text-zinc-700 leading-relaxed mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${escapeHtml(item.extracto)}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="pt-3 border-t border-zinc-200 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-xs font-semibold text-zinc-600"&gt;${escapeHtml(item.autor)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type="button"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>onclick="openArticleModal('${escapeHtml(item.id)}')"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>class="text-xs font-extrabold uppercase tracking-wider text-zinc-900 hover:text-[#D91E18]"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Leer más <span class="s2">→</span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join("");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderMemesGrid() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const grid = document.getElementById("memes-grid");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const memeItems = articles.filter(a =&gt; a.categoria === "Memes de Oficina" || Boolean(a.pie_meme));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const source = memeItems.length ? memeItems : articles.slice(0, 3);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid.innerHTML = source.slice(0, 3).map((m, i) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;article class="scrap-card p-4 relative ${i % 2 === 0 ? "-rotate-1" : "rotate-1"}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="washi-tape ${i === 1 ? "red" : i === 2 ? "mint" : ""}"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${m.imagen_url ? `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img src="${escapeHtml(m.imagen_url)}" alt="${escapeHtml(m.titulo)}" class="w-full h-48 object-cover border-2 border-zinc-900 mb-3" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>` : ""}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="font-hand text-2xl text-zinc-900 leading-snug"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>“${escapeHtml(m.pie_meme || m.extracto || m.titulo)}”</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mt-2 flex items-center justify-between text-xs text-zinc-500 font-semibold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;${escapeHtml(m.autor)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button type="button" onclick="openArticleModal('${escapeHtml(m.id)}')" class="underline hover:text-[#D91E18]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Abrir</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`).join("");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderPoll() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById("poll-options");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const totalEl = document.getElementById("poll-total");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const totalVotes = pollData.reduce((acc, item) =&gt; acc + item.votes, 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = pollData.map(opt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pct = totalVotes &gt; 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isSelected = votedPollId === opt.id;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type="button"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onclick="votePoll('${opt.id}')"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="w-full text-left border-2 border-zinc-900 p-2.5 relative overflow-hidden bg-white hover:bg-zinc-50 transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${votedPollId ? `&lt;div style="width:${pct}%" class="absolute inset-y-0 left-0 bg-[#D91E18]/15 pointer-events-none"&gt;&lt;/div&gt;` : ""}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="relative flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-zinc-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span&gt;${isSelected ? "<span class="s2">✓</span> " : ""}${escapeHtml(opt.label)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${votedPollId ? `&lt;span class="shrink-0 text-[#D91E18]"&gt;${pct}%&lt;/span&gt;` : ""}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join("");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>totalEl.textContent = votedPollId ? `Total de votos: ${totalVotes}` : "Haz clic en una opción para votar";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function votePoll(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pollData = pollData.map(item =&gt; item.id === id ? { ...item, votes: item.votes + 1 } : item);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>votedPollId = id;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem("tt_poll_data", JSON.stringify(pollData));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem("tt_poll_vote", votedPollId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderPoll();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderConfessions() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const list = document.getElementById("confessions-list");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>list.innerHTML = confessions.slice(0, 6).map((note, idx) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="border-2 border-zinc-900 bg-[#FEF9C3] p-3.5 shadow-[3px_3px_0px_#18181B] ${idx % 2 === 0 ? "-rotate-[0.5deg]" : "rotate-[0.5deg]"}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="font-hand text-xl text-zinc-900 leading-snug"&gt;“${escapeHtml(note)}”&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`).join("");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openArticleModal(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const item = articles.find(a =&gt; String(a.id) === String(id));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!item) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("modal-category").textContent = item.categoria;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("modal-meta").textContent =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`${item.autor}${item.fecha ? " · " + item.fecha : ""} · ${item.tiempo_lectura}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("modal-title").textContent = item.titulo;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const mediaEl = document.getElementById("modal-media");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const imgEl = document.getElementById("modal-image");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const capEl = document.getElementById("modal-meme-caption");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (item.imagen_url) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>imgEl.src = item.imagen_url;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>imgEl.alt = item.titulo;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mediaEl.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (item.pie_meme) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>capEl.textContent = item.pie_meme;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>capEl.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>capEl.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mediaEl.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const paragraphs = (item.contenido || item.extracto || "")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.split(/\n\n+/)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map(p =&gt; p.trim())</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(Boolean);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("modal-body").innerHTML = paragraphs</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map(p =&gt; `&lt;p&gt;${escapeHtml(p).replace(/\n/g, "&lt;br&gt;")}&lt;/p&gt;`)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.join("");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById("article-modal");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add("open");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.scrollTop = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeArticleModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("article-modal").classList.remove("open");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openAdminModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const savedUrl = localStorage.getItem(STORAGE_SHEET_KEY) || DEFAULT_SHEET_CSV_URL || "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("sheet-url-input").value = savedUrl;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("admin-status").textContent = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById("admin-modal");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add("open");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.scrollTop = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeAdminModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("admin-modal").classList.remove("open");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderAllContent() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFeatured();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCategoryTabs();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderArticlesGrid();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderMemesGrid();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderPoll();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderConfessions();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Event Listeners</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("search-input").addEventListener("input", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>searchQuery = e.target.value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderArticlesGrid();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("close-article-modal").addEventListener("click", closeArticleModal);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("article-modal").addEventListener("click", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (e.target.id === "article-modal") closeArticleModal();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("close-admin-modal").addEventListener("click", closeAdminModal);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("admin-modal").addEventListener("click", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (e.target.id === "admin-modal") closeAdminModal();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("footer-tt-logo").addEventListener("dblclick", openAdminModal);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener("keydown", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (e.key === "Escape") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>closeArticleModal();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>closeAdminModal();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if ((e.ctrlKey || e.metaKey) &amp;&amp; e.shiftKey &amp;&amp; e.key.toLowerCase() === "e") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>openAdminModal();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("save-sheet-btn").addEventListener("click", async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const url = document.getElementById("sheet-url-input").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const statusEl = document.getElementById("admin-status");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_SHEET_KEY, url);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!url) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusEl.textContent = "Enlace limpiado. Mostrando artículos de ejemplo.";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>articles = [...SAMPLE_ARTICLES];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderAllContent();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusEl.textContent = "Sincronizando con Google Sheets...";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await syncGoogleSheet(url);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusEl.textContent = "¡Listo! Artículos actualizados desde la hoja.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusEl.textContent = "Error al sincronizar: comprueba que la pestaña esté publicada como CSV.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("copy-code-btn").addEventListener("click", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const url = document.getElementById("sheet-url-input").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const snippet = `const DEFAULT_SHEET_CSV_URL = "${url}";`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>navigator.clipboard?.writeText(snippet);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("admin-status").textContent = "Copiado: " + snippet;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("reset-demo-btn").addEventListener("click", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.removeItem(STORAGE_SHEET_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("sheet-url-input").value = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>articles = [...SAMPLE_ARTICLES];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderAllContent();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("admin-status").textContent = "Ejemplos restaurados.";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("confession-form").addEventListener("submit", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const input = document.getElementById("confession-input");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const val = input.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!val) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>confessions = [val, ...confessions];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem("tt_confessions", JSON.stringify(confessions));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input.value = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderConfessions();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("newsletter-form").addEventListener("submit", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("newsletter-msg").textContent = "¡Apuntado! Cada semana recibirás lo mejor de Talento Talante.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.target.reset();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Init</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderAllContent();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const params = new URLSearchParams(window.location.search);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (window.location.hash === "#admin" || params.get("admin") === "1") {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>openAdminModal();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const activeSheetUrl = localStorage.getItem(STORAGE_SHEET_KEY) || DEFAULT_SHEET_CSV_URL;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (activeSheetUrl) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncGoogleSheet(activeSheetUrl).catch(() =&gt; {});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
