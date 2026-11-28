@@ -628,7 +628,41 @@
       }
 
       grid.innerHTML = list.map((item, idx) => {
+        const isMeme = item.categoria === "Memes de Oficina" || Boolean(item.pie_meme);
         const tiltClass = idx % 3 === 0 ? "-rotate-[0.6deg]" : idx % 3 === 1 ? "rotate-[0.6deg]" : "rotate-0";
+
+        if (isMeme) {
+          const memeText = item.pie_meme || item.titulo || "Meme de oficina";
+          return `
+            <article class="scrap-card p-3.5 relative flex flex-col justify-between self-start ${tiltClass}">
+              <div>
+                ${item.imagen_url ? `
+                  <div class="border-2 border-zinc-900 mb-2.5 overflow-hidden bg-[#FAF7F0]">
+                    <img
+                      src="${escapeHtml(item.imagen_url)}"
+                      alt="${escapeHtml(memeText)}"
+                      class="w-full h-32 object-cover"
+                    />
+                  </div>
+                ` : ""}
+                <p class="font-hand text-xl text-zinc-900 leading-snug">
+                  “${escapeHtml(memeText)}”
+                </p>
+              </div>
+              <div class="pt-2 mt-2 border-t border-zinc-200 flex items-center justify-between text-xs text-zinc-600">
+                <span class="font-semibold">${escapeHtml(item.autor || "Equipo TT")}</span>
+                <button
+                  type="button"
+                  onclick="openArticleModal('${escapeHtml(item.id)}')"
+                  class="font-extrabold uppercase tracking-wider text-zinc-900 hover:text-[#D91E18]"
+                >
+                  Abrir →
+                </button>
+              </div>
+            </article>
+          `;
+        }
+
         return `
           <article class="scrap-card p-5 relative flex flex-col justify-between ${tiltClass}">
             <div>
@@ -637,7 +671,7 @@
                   <img
                     src="${escapeHtml(item.imagen_url)}"
                     alt="${escapeHtml(item.titulo)}"
-                    class="w-full h-44 object-contain"
+                    class="w-full h-44 object-cover"
                   />
                 </div>
               ` : ""}
