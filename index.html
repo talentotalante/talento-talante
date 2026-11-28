@@ -508,7 +508,7 @@
           pie_meme: String(r[idx("pie_meme")] || "").trim(),
           destacado: String(r[idx("destacado")] || "No").trim()
         }))
-        .filter(a => a.estado.toLowerCase() === "publicado" && a.titulo);
+        .filter(a => a.estado.toLowerCase() === "publicado" && (a.titulo || a.imagen_url || a.pie_meme));
     }
 
     async function syncGoogleSheet(url) {
