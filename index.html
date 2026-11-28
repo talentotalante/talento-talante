@@ -213,13 +213,29 @@
         <div class="washi-tape red"></div>
         <span class="stamp-badge text-[11px] px-2 py-0.5 mb-2">Encuesta Exprés</span>
         <h3 class="font-serif-editorial font-black text-xl sm:text-2xl text-zinc-900 mb-2">
+     <div id="termometro" class="lg:col-span-5 scrap-card p-6 relative scroll-mt-24">
+        <div class="washi-tape red"></div>
+        <span class="stamp-badge text-[11px] px-2 py-0.5 mb-2">Encuesta Exprés</span>
+        <h3 class="font-serif-editorial font-black text-xl sm:text-2xl text-zinc-900 mb-4">
           El Termómetro de LinkedIn
         </h3>
-        <p class="text-sm text-zinc-600 mb-5">
-          ¿Qué frase corporativa en España te hace girar los ojos más rápido esta semana?
-        </p>
-        <div id="poll-options" class="space-y-3"></div>
-        <p id="poll-total" class="text-xs font-semibold text-zinc-500 mt-4"></p>
+
+        <div id="termometro-linkedin" class="border-2 border-zinc-900 bg-white overflow-hidden">
+          <iframe
+            src="https://lnkd.in/p/e3ufA6Sq"
+            height="600"
+            width="504"
+            frameborder="0"
+            allowfullscreen=""
+            title="Embedded post"
+            class="w-full max-w-full block"
+          ></iframe>
+        </div>
+      </div>
+
+        <div id="termometro-linkedin" class="border-2 border-zinc-900 bg-white overflow-hidden">
+          <!-- Pega aquí el código <iframe> de LinkedIn -->
+        </div>
       </div>
 
       <!-- Anonymous HR Confessions Wall -->
@@ -401,14 +417,6 @@
       "Memes de Oficina",
       "Cultura Corporativa"
     ];
-
-    const POLL_ITEMS = [
-      { id: "p1", label: "“Somos una familia” (justo antes de pedir horas extra)", votes: 48 },
-      { id: "p2", label: "“Salario competitivo según valía” (sin rango salarial)", votes: 63 },
-      { id: "p3", label: "“¿Hacemos un sync rápido?” (reunión de 40 min sin agenda)", votes: 39 },
-      { id: "p4", label: "“Cultura agile / disruptive / win-win” en un correo de tres líneas", votes: 27 }
-    ];
-
     const INITIAL_CONFESSIONS = [
       "Nos convocaron a una 'town hall' de 50 minutos para decirnos que apretáramos el cinturón sin dar un solo dato nuevo.",
       "Llevo tres meses intentando que aprueben una plantilla de entrevista estructurada para no improvisar.",
@@ -418,8 +426,6 @@
     let articles = [];
     let activeCategory = "Todos";
     let searchQuery = "";
-    let votedPollId = localStorage.getItem("tt_poll_vote") || null;
-    let pollData = JSON.parse(localStorage.getItem("tt_poll_data") || "null") || POLL_ITEMS;
     let confessions = JSON.parse(localStorage.getItem("tt_confessions") || "null") || INITIAL_CONFESSIONS;
 
     function normalizeSheetCsvUrl(url) {
@@ -732,41 +738,6 @@
         </article>
       `).join("");
     }
-
-    function renderPoll() {
-      const container = document.getElementById("poll-options");
-      const totalEl = document.getElementById("poll-total");
-      const totalVotes = pollData.reduce((acc, item) => acc + item.votes, 0);
-
-      container.innerHTML = pollData.map(opt => {
-        const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
-        const isSelected = votedPollId === opt.id;
-        return `
-          <button
-            type="button"
-            onclick="votePoll('${opt.id}')"
-            class="w-full text-left border-2 border-zinc-900 p-2.5 relative overflow-hidden bg-white hover:bg-zinc-50 transition-colors"
-          >
-            ${votedPollId ? `<div style="width:${pct}%" class="absolute inset-y-0 left-0 bg-[#D91E18]/15 pointer-events-none"></div>` : ""}
-            <div class="relative flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-zinc-900">
-              <span>${isSelected ? "✓ " : ""}${escapeHtml(opt.label)}</span>
-              ${votedPollId ? `<span class="shrink-0 text-[#D91E18]">${pct}%</span>` : ""}
-            </div>
-          </button>
-        `;
-      }).join("");
-
-      totalEl.textContent = votedPollId ? `Total de votos: ${totalVotes}` : "Haz clic en una opción para votar";
-    }
-
-    function votePoll(id) {
-      pollData = pollData.map(item => item.id === id ? { ...item, votes: item.votes + 1 } : item);
-      votedPollId = id;
-      localStorage.setItem("tt_poll_data", JSON.stringify(pollData));
-      localStorage.setItem("tt_poll_vote", votedPollId);
-      renderPoll();
-    }
-
     function renderConfessions() {
       const list = document.getElementById("confessions-list");
       list.innerHTML = confessions.slice(0, 6).map((note, idx) => `
@@ -839,7 +810,6 @@
       renderCategoryTabs();
       renderArticlesGrid();
       renderMemesGrid();
-      renderPoll();
       renderConfessions();
     }
 
