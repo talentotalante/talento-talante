@@ -243,11 +243,13 @@ Por eso montamos este rincón: para filtrar toda esa información por ti y compa
         <div id="beehiiv-embed-wrap" class="pt-2 max-w-xl w-full mx-auto overflow-visible">
           <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="fe4db3da-f0ca-46c1-94f3-2e7cd822e743"></script>
         </div>
-        <p class="text-xs font-semibold text-zinc-600">
-          Lanzamiento en enero de 2027 · Envío cada 15 días.
-        </p>
-      </div>
-    </section>
+       <p class="text-xs font-semibold text-zinc-600">
+      Lanzamiento en enero de 2027 · Envío cada 15 días.
+    </p>
+  </div>
+</section>
+
+</main>
 
   <!-- Footer -->
   <footer class="border-t-2 border-zinc-900 bg-[#F4EFE4] py-8 px-4 sm:px-6">
@@ -876,12 +878,6 @@ Por eso montamos este rincón: para filtrar toda esa información por ti y compa
       document.getElementById("admin-status").textContent = "Enlace por defecto restaurado.";
     });
 
-    document.getElementById("newsletter-form").addEventListener("submit", e => {
-      e.preventDefault();
-      document.getElementById("newsletter-msg").textContent = "¡Apuntado! Cada semana recibirás lo mejor de Talento Talante.";
-      e.target.reset();
-    });
-
     renderAllContent();
 
     const params = new URLSearchParams(window.location.search);
@@ -892,19 +888,6 @@ Por eso montamos este rincón: para filtrar toda esa información por ti y compa
     const activeSheetUrl = localStorage.getItem(STORAGE_SHEET_KEY) || DEFAULT_SHEET_CSV_URL;
     if (activeSheetUrl) {
       syncGoogleSheet(activeSheetUrl).catch(() => {});
-    }
-  const BEEHIIV_MAGIC_URL = "https://magic.beehiiv.com/v1/5cc08807-5dca-4f28-a7ca-7c93bf662229?email={{email}}";
-
-    document.getElementById("newsletter-form").addEventListener("submit", e => {
-      e.preventDefault();
-      const input = document.getElementById("newsletter-email");
-      const msgEl = document.getElementById("newsletter-msg");
-      const email = input.value.trim();
-      if (!email) return;
-
-      const subscribeUrl = BEEHIIV_MAGIC_URL.replace("{{email}}", encodeURIComponent(email));
-      msgEl.textContent = "Redirigiendo a beehiiv para confirmar tu suscripción...";
-      window.location.href = subscribeUrl;
     });
   </script>
 </body>
