@@ -128,6 +128,58 @@
       max-height: calc(100vh - 64px);
       overflow-y: auto;
     }
+
+    /* Article body rich formatting */
+    #modal-body p {
+      margin-bottom: 1rem;
+    }
+
+    #modal-body .indent-block {
+      padding-left: 1.5rem;
+    }
+
+    #modal-body ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    #modal-body ol {
+      list-style-type: decimal;
+      padding-left: 1.5rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    #modal-body li {
+      margin-bottom: 0.4rem;
+      padding-left: 0.25rem;
+    }
+
+    #modal-body li::marker {
+      color: var(--tt-red);
+      font-weight: 800;
+    }
+
+    #modal-body blockquote {
+      border-left: 3px solid var(--tt-red);
+      background: rgba(254, 240, 138, 0.28);
+      padding: 0.65rem 1rem;
+      margin: 0.9rem 0;
+      font-style: italic;
+      color: #27272A;
+    }
+
+    .tt-rich-link {
+      color: var(--tt-red);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+
+    .tt-rich-link:hover {
+      color: #18181B;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -287,20 +339,31 @@
   <!-- Article Reader Modal -->
   <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-panel p-6 sm:p-8 pt-8 sm:pt-9">
-      <div class="flex items-start justify-between gap-4 mb-4">
-        <div class="space-y-1.5">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="space-y-1.5 min-w-0">
           <span id="modal-category" class="stamp-badge text-[11px] px-2.5 py-0.5"></span>
           <div id="modal-meta" class="text-xs font-semibold text-zinc-500"></div>
         </div>
-        <button
-          id="close-article-modal"
-          type="button"
-          aria-label="Cerrar artículo"
-          class="scrap-btn bg-white text-zinc-900 font-bold text-sm px-3 py-1.5 shrink-0"
-        >
-          ✕ Cerrar
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="share-article-btn"
+            type="button"
+            class="scrap-btn bg-[#FFF9EC] text-zinc-900 font-bold text-xs sm:text-sm px-3 py-1.5"
+          >
+            Copiar enlace
+          </button>
+          <button
+            id="close-article-modal"
+            type="button"
+            aria-label="Cerrar artículo"
+            class="scrap-btn bg-white text-zinc-900 font-bold text-sm px-3 py-1.5"
+          >
+            ✕ Cerrar
+          </button>
+        </div>
       </div>
+
+      <p id="share-article-status" class="text-xs font-bold text-[#D91E18] mb-2 hidden"></p>
 
       <h2 id="modal-title" class="font-serif-editorial font-black text-2xl sm:text-3xl text-zinc-900 leading-snug mb-4"></h2>
 
@@ -382,6 +445,7 @@
     let activeCategory = "Todos";
     let searchQuery = "";
     let showAllArticles = false;
+    let currentModalArticleId = null;
 
     function normalizeSheetCsvUrl(url) {
       let clean = String(url || "").trim();
@@ -398,6 +462,148 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url || "").trim();
+      if (/^https?:\/\//i.test(trimmed)) {
+        return trimmed;
+      }
+      return "";
+    }
+
+    // Formats inline text: [label](url), raw URLs, **bold**, *italic* / _italic_, ++underline++ / <u>underline</u>
+    function formatInlineRichText(rawText) {
+      const tokens = [];
+      const pushToken = html => {
+        const key = `\u0000TTTOK${tokens.length}\u0000`;
+        tokens.push(html);
+        return key;
+      };
+
+      let text = String(rawText || "");
+
+      // 1. Markdown links: [texto](https://...)
+      text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gi, (_, label, url) => {
+        const safeUrl = sanitizeUrl(url);
+        if (!safeUrl) return label;
+        return pushToken(
+          `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="tt-rich-link">${escapeHtml(label)}</a>`
+        );
+      });
+
+      // 2. Explicit <u>...</u> tags
+      text = text.replace(/<u>([\s\S]*?)<\/u>/gi, (_, inner) => {
+        return pushToken(`<u>${escapeHtml(inner)}</u>`);
+      });
+
+      // 3. Bare URLs: https://... or http://...
+      text = text.replace(/(https?:\/\/[^\s<]+)/gi, url => {
+        let cleanUrl = url;
+        let trailing = "";
+        while (/[.,;:!?)]$/.test(cleanUrl)) {
+          trailing = cleanUrl.slice(-1) + trailing;
+          cleanUrl = cleanUrl.slice(0, -1);
+        }
+        const safeUrl = sanitizeUrl(cleanUrl);
+        if (!safeUrl) return url;
+        return pushToken(
+          `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="tt-rich-link">${escapeHtml(safeUrl)}</a>${escapeHtml(trailing)}`
+        );
+      });
+
+      // Escape remaining plain text
+      let html = escapeHtml(text);
+
+      // 4. Bold: **text**
+      html = html.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+
+      // 5. Underline: ++text++
+      html = html.replace(/\+\+([\s\S]+?)\+\+/g, "<u>$1</u>");
+
+      // 6. Italic: *text* or _text_
+      html = html.replace(/(^|[\s(>])\*([^*\n]+?)\*(?=[\s<).,;:!?]|$)/g, "$1<em>$2</em>");
+      html = html.replace(/(^|[\s(>])_([^_\n]+?)_(?=[\s<).,;:!?]|$)/g, "$1<em>$2</em>");
+
+      // Restore protected tokens
+      tokens.forEach((val, idx) => {
+        html = html.replace(`\u0000TTTOK${idx}\u0000`, val);
+      });
+
+      return html;
+    }
+
+    // Formats multi-line blocks: paragraphs, bullet lists, numbered lists, quotes, indents
+    function formatArticleBody(rawText) {
+      const blocks = String(rawText || "")
+        .split(/\n\n+/)
+        .map(b => b.trim())
+        .filter(Boolean);
+
+      if (blocks.length === 0) return "";
+
+      return blocks.map(block => {
+        const lines = block.split(/\n/).map(l => l.trim()).filter(Boolean);
+
+        // Bullet list (- , * , • )
+        if (lines.length > 0 && lines.every(l => /^[-*•]\s+/.test(l))) {
+          const items = lines
+            .map(l => `<li>${formatInlineRichText(l.replace(/^[-*•]\s+/, ""))}</li>`)
+            .join("");
+          return `<ul>${items}</ul>`;
+        }
+
+        // Numbered list (1. , 2. , etc.)
+        if (lines.length > 0 && lines.every(l => /^\d+[.)]\s+/.test(l))) {
+          const items = lines
+            .map(l => `<li>${formatInlineRichText(l.replace(/^\d+[.)]\s+/, ""))}</li>`)
+            .join("");
+          return `<ol>${items}</ol>`;
+        }
+
+        // Indented blockquote (> )
+        if (lines.length > 0 && lines.every(l => /^>\s+/.test(l))) {
+          const quoteHtml = lines
+            .map(l => formatInlineRichText(l.replace(/^>\s+/, "")))
+            .join("<br>");
+          return `<blockquote>${quoteHtml}</blockquote>`;
+        }
+
+        // Indented paragraph (>> )
+        if (/^>>\s+/.test(block)) {
+          const indentedText = block.replace(/^>>\s+/, "");
+          const lineHtml = indentedText
+            .split(/\n/)
+            .map(line => formatInlineRichText(line))
+            .join("<br>");
+          return `<p class="indent-block">${lineHtml}</p>`;
+        }
+
+        // Standard paragraph
+        const paraHtml = block
+          .split(/\n/)
+          .map(line => formatInlineRichText(line))
+          .join("<br>");
+        return `<p>${paraHtml}</p>`;
+      }).join("");
+    }
+
+    function getArticleShareUrl(id) {
+      const baseUrl = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+      return `${baseUrl}#articulo=${encodeURIComponent(String(id))}`;
+    }
+
+    function getSharedArticleIdFromUrl() {
+      const hashMatch = String(window.location.hash || "").match(/^#articulo=([^&]+)/i);
+      if (hashMatch) {
+        try {
+          return decodeURIComponent(hashMatch[1]);
+        } catch (_) {
+          return hashMatch[1];
+        }
+      }
+      const params = new URLSearchParams(window.location.search);
+      return params.get("articulo") || "";
     }
 
     function parsePostDate(dateStr) {
@@ -503,6 +709,15 @@
         .filter(a => a.estado.toLowerCase() === "publicado" && (a.titulo || a.imagen_url || a.pie_meme));
     }
 
+    function tryOpenSharedArticle() {
+      const sharedId = getSharedArticleIdFromUrl();
+      if (!sharedId || articles.length === 0) return;
+      const found = articles.find(a => String(a.id) === String(sharedId));
+      if (found) {
+        openArticleModal(found.id, false);
+      }
+    }
+
     async function syncGoogleSheet(url) {
       const targetUrl = normalizeSheetCsvUrl(url);
       if (!targetUrl) {
@@ -516,6 +731,7 @@
       const rows = parseCSV(csvText);
       articles = mapSheetRowsToArticles(rows).sort(compareByNewestDate);
       renderAllContent();
+      tryOpenSharedArticle();
     }
 
     function getFilteredArticles() {
@@ -552,10 +768,10 @@
               <span class="text-xs text-zinc-500">· ${escapeHtml(featured.tiempo_lectura)}</span>
             </div>
             <h1 class="font-serif-editorial font-black text-2xl sm:text-4xl text-zinc-900 leading-tight">
-              ${escapeHtml(featured.titulo)}
+              ${formatInlineRichText(featured.titulo)}
             </h1>
             <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
-              ${escapeHtml(featured.extracto)}
+              ${formatInlineRichText(featured.extracto)}
             </p>
             <div class="pt-2 flex flex-wrap items-center gap-4">
               <button
@@ -578,7 +794,7 @@
                   alt="${escapeHtml(featured.titulo)}"
                   class="w-full h-56 sm:h-64 object-contain"
                 />
-                ${featured.pie_meme ? `<p class="font-hand text-xl text-zinc-800 pt-2 px-1">${escapeHtml(featured.pie_meme)}</p>` : ""}
+                ${featured.pie_meme ? `<p class="font-hand text-xl text-zinc-800 pt-2 px-1">${formatInlineRichText(featured.pie_meme)}</p>` : ""}
               </div>
             </div>
           ` : ""}
@@ -654,7 +870,7 @@
                   </div>
                 ` : ""}
                 <p class="font-hand text-xl text-zinc-900 leading-snug">
-                  “${escapeHtml(memeText)}”
+                  “${formatInlineRichText(memeText)}”
                 </p>
               </div>
               <div class="pt-2 mt-2 border-t border-zinc-200 flex items-center justify-between text-xs text-zinc-600">
@@ -688,10 +904,10 @@
                 <span class="text-zinc-500 font-semibold normal-case">${escapeHtml(item.tiempo_lectura)}</span>
               </div>
               <h3 class="font-serif-editorial font-black text-xl text-zinc-900 leading-snug mb-2">
-                ${escapeHtml(item.titulo)}
+                ${formatInlineRichText(item.titulo)}
               </h3>
               <p class="text-sm text-zinc-700 leading-relaxed mb-4">
-                ${escapeHtml(item.extracto)}
+                ${formatInlineRichText(item.extracto)}
               </p>
             </div>
             <div class="pt-3 border-t border-zinc-200 flex items-center justify-between">
@@ -731,7 +947,7 @@
             <img src="${escapeHtml(m.imagen_url)}" alt="${escapeHtml(m.titulo)}" class="w-full h-48 object-contain border-2 border-zinc-900 mb-3" />
           ` : ""}
           <p class="font-hand text-2xl text-zinc-900 leading-snug">
-            “${escapeHtml(m.pie_meme || m.extracto || m.titulo)}”
+            “${formatInlineRichText(m.pie_meme || m.extracto || m.titulo)}”
           </p>
           <div class="mt-2 flex items-center justify-between text-xs text-zinc-500 font-semibold">
             <span>${escapeHtml(m.autor)}</span>
@@ -743,14 +959,26 @@
       `).join("");
     }
 
-    function openArticleModal(id) {
+    function openArticleModal(id, updateHash = true) {
       const item = articles.find(a => String(a.id) === String(id));
       if (!item) return;
+
+      currentModalArticleId = String(item.id);
+      if (updateHash) {
+        const nextHash = `#articulo=${encodeURIComponent(currentModalArticleId)}`;
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, "", nextHash);
+        }
+      }
+
+      const shareStatusEl = document.getElementById("share-article-status");
+      shareStatusEl.textContent = "";
+      shareStatusEl.classList.add("hidden");
 
       document.getElementById("modal-category").textContent = item.categoria;
       document.getElementById("modal-meta").textContent =
         `${item.autor}${item.fecha ? " · " + item.fecha : ""} · ${item.tiempo_lectura}`;
-      document.getElementById("modal-title").textContent = item.titulo;
+      document.getElementById("modal-title").innerHTML = formatInlineRichText(item.titulo);
 
       const mediaEl = document.getElementById("modal-media");
       const imgEl = document.getElementById("modal-image");
@@ -761,7 +989,7 @@
         imgEl.alt = item.titulo;
         mediaEl.classList.remove("hidden");
         if (item.pie_meme) {
-          capEl.textContent = item.pie_meme;
+          capEl.innerHTML = formatInlineRichText(item.pie_meme);
           capEl.classList.remove("hidden");
         } else {
           capEl.classList.add("hidden");
@@ -770,14 +998,8 @@
         mediaEl.classList.add("hidden");
       }
 
-      const paragraphs = (item.contenido || item.extracto || "")
-        .split(/\n\n+/)
-        .map(p => p.trim())
-        .filter(Boolean);
-
-      document.getElementById("modal-body").innerHTML = paragraphs
-        .map(p => `<p>${escapeHtml(p).replace(/\n/g, "<br>")}</p>`)
-        .join("");
+      const bodySource = item.contenido || item.extracto || "";
+      document.getElementById("modal-body").innerHTML = formatArticleBody(bodySource);
 
       const modal = document.getElementById("article-modal");
       modal.classList.add("open");
@@ -786,6 +1008,10 @@
 
     function closeArticleModal() {
       document.getElementById("article-modal").classList.remove("open");
+      currentModalArticleId = null;
+      if (/^#articulo=/i.test(window.location.hash)) {
+        history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      }
     }
 
     function openAdminModal() {
@@ -808,6 +1034,29 @@
       renderMemesGrid();
     }
 
+    document.getElementById("share-article-btn").addEventListener("click", async () => {
+      if (!currentModalArticleId) return;
+      const shareUrl = getArticleShareUrl(currentModalArticleId);
+      const statusEl = document.getElementById("share-article-status");
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const tempInput = document.createElement("input");
+          tempInput.value = shareUrl;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        }
+        statusEl.textContent = `Enlace copiado: ${shareUrl}`;
+      } catch (_) {
+        statusEl.textContent = `Copia este enlace: ${shareUrl}`;
+      }
+      statusEl.classList.remove("hidden");
+    });
+
     document.getElementById("search-input").addEventListener("input", e => {
       searchQuery = e.target.value;
       renderArticlesGrid();
@@ -829,6 +1078,13 @@
     });
 
     document.getElementById("footer-tt-logo").addEventListener("dblclick", openAdminModal);
+
+    window.addEventListener("hashchange", () => {
+      const sharedId = getSharedArticleIdFromUrl();
+      if (sharedId && articles.length > 0) {
+        openArticleModal(sharedId, false);
+      }
+    });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
