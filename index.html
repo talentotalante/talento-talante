@@ -536,7 +536,7 @@
     }
 
     // Multi-line block formatting: paragraphs, bullet lists, exact-number lists, quotes, indents
-    function formatArticleBody(rawText) {
+function formatArticleBody(rawText) {
       const normalized = String(rawText || "")
         .replace(/\u00A0/g, " ")
         .replace(/\r\n/g, "\n");
@@ -555,46 +555,54 @@
       return blocks.map(block => {
         const lines = block.split(/\n/).filter(l => l.trim() !== "");
         const hasAnyNum = lines.some(l => numRegex.test(l));
+        const hasAnyBullet = lines.some(l => bulletRegex.test(l));
 
-        // Exact-number list items
-        if (hasAnyNum) {
+        // Mixed or list block containing numbered items and/or bullets
+        if (hasAnyNum || hasAnyBullet) {
           let html = "";
-          let currentListHtml = "";
+          let numHtml = "";
+          let bulletItems = [];
 
-          const flushNumList = () => {
-            if (currentListHtml) {
-              html += `<div class="tt-num-list">${currentListHtml}</div>`;
-              currentListHtml = "";
+          const flushNum = () => {
+            if (numHtml) {
+              html += `<div class="tt-num-list">${numHtml}</div>`;
+              numHtml = "";
+            }
+          };
+
+          const flushBullets = () => {
+            if (bulletItems.length > 0) {
+              html += `<ul>${bulletItems.map(item => `<li>${formatInlineRichText(item)}</li>`).join("")}</ul>`;
+              bulletItems = [];
             }
           };
 
           for (const line of lines) {
             const numMatch = line.match(numRegex);
             if (numMatch) {
-              const exactNum = numMatch[1];
-              const itemText = numMatch[2].trim();
-              currentListHtml += `
+              flushBullets();
+              numHtml += `
                 <div class="tt-num-item">
-                  <span class="tt-num-marker">${escapeHtml(exactNum)}.</span>
-                  <div>${formatInlineRichText(itemText)}</div>
+                  <span class="tt-num-marker">${escapeHtml(numMatch[1])}.</span>
+                  <div>${formatInlineRichText(numMatch[2].trim())}</div>
                 </div>
               `;
+            } else if (bulletRegex.test(line)) {
+              flushNum();
+              bulletItems.push(line.replace(bulletRegex, "").trim());
+            } else if (bulletItems.length > 0 && !quoteRegex.test(line)) {
+              // Continuation line of the previous bullet item
+              bulletItems[bulletItems.length - 1] += " " + line.trim();
             } else {
-              flushNumList();
+              flushNum();
+              flushBullets();
               html += `<p>${formatInlineRichText(line.trim())}</p>`;
             }
           }
 
-          flushNumList();
+          flushNum();
+          flushBullets();
           return html;
-        }
-
-        // Pure bullet list
-        if (lines.every(l => bulletRegex.test(l))) {
-          const items = lines
-            .map(l => `<li>${formatInlineRichText(l.replace(bulletRegex, ""))}</li>`)
-            .join("");
-          return `<ul>${items}</ul>`;
         }
 
         // Indented blockquote (> )
