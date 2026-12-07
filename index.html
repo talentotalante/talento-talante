@@ -144,10 +144,14 @@
       margin: 0.75rem 0 1rem;
     }
 
-    #modal-body ol {
-      list-style-type: decimal;
-      padding-left: 1.5rem;
-      margin: 0.75rem 0 1rem;
+    #modal-body li {
+      margin-bottom: 0.4rem;
+      padding-left: 0.25rem;
+    }
+
+    #modal-body li::marker {
+      color: var(--tt-red);
+      font-weight: 800;
     }
 
     #modal-body .tt-num-list {
@@ -168,16 +172,6 @@
       font-weight: 800;
       flex-shrink: 0;
       min-width: 1.35rem;
-    }
-    
-    #modal-body li {
-      margin-bottom: 0.4rem;
-      padding-left: 0.25rem;
-    }
-
-    #modal-body li::marker {
-      color: var(--tt-red);
-      font-weight: 800;
     }
 
     #modal-body blockquote {
@@ -359,7 +353,7 @@
   <!-- Article Reader Modal -->
   <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-panel p-6 sm:p-8 pt-8 sm:pt-9">
-    <div class="flex items-start justify-between gap-3 mb-4">
+      <div class="flex items-start justify-between gap-4 mb-4">
         <div class="space-y-1.5 min-w-0">
           <span id="modal-category" class="stamp-badge text-[11px] px-2.5 py-0.5"></span>
           <div id="modal-meta" class="text-xs font-semibold text-zinc-500"></div>
@@ -373,8 +367,6 @@
           ✕ Cerrar
         </button>
       </div>
-
-      <p id="share-article-status" class="text-xs font-bold text-[#D91E18] mb-2 hidden"></p>
 
       <h2 id="modal-title" class="font-serif-editorial font-black text-2xl sm:text-3xl text-zinc-900 leading-snug mb-4"></h2>
 
@@ -456,7 +448,6 @@
     let activeCategory = "Todos";
     let searchQuery = "";
     let showAllArticles = false;
-    let currentModalArticleId = null;
 
     function normalizeSheetCsvUrl(url) {
       let clean = String(url || "").trim();
@@ -483,7 +474,7 @@
       return "";
     }
 
-    // Formats inline text: [label](url), raw URLs, **bold**, *italic* / _italic_, ++underline++ / <u>underline</u>
+    // Inline rich text: [label](url), raw URLs, **bold**, *italic* / _italic_, ++underline++ / <u>underline</u>
     function formatInlineRichText(rawText) {
       const tokens = [];
       const pushToken = html => {
@@ -544,8 +535,8 @@
       return html;
     }
 
-    // Formats multi-line blocks: paragraphs, bullet lists, numbered lists, quotes, indents
-function formatArticleBody(rawText) {
+    // Multi-line block formatting: paragraphs, bullet lists, exact-number lists, quotes, indents
+    function formatArticleBody(rawText) {
       const normalized = String(rawText || "")
         .replace(/\u00A0/g, " ")
         .replace(/\r\n/g, "\n");
@@ -565,8 +556,7 @@ function formatArticleBody(rawText) {
         const lines = block.split(/\n/).filter(l => l.trim() !== "");
         const hasAnyNum = lines.some(l => numRegex.test(l));
 
-        // If any line in the block starts with a number like "1. " or "2. ", render line-by-line
-        // so every numbered line keeps its exact number from the sheet.
+        // Exact-number list items
         if (hasAnyNum) {
           let html = "";
           let currentListHtml = "";
@@ -631,11 +621,6 @@ function formatArticleBody(rawText) {
           .join("<br>");
         return `<p>${paraHtml}</p>`;
       }).join("");
-    }
-
-    function getArticleShareUrl(id) {
-      const baseUrl = `${window.location.origin}${window.location.pathname}${window.location.search}`;
-      return `${baseUrl}#articulo=${encodeURIComponent(String(id))}`;
     }
 
     function getSharedArticleIdFromUrl() {
@@ -1008,9 +993,8 @@ function formatArticleBody(rawText) {
       const item = articles.find(a => String(a.id) === String(id));
       if (!item) return;
 
-      currentModalArticleId = String(item.id);
       if (updateHash) {
-        const nextHash = `#articulo=${encodeURIComponent(currentModalArticleId)}`;
+        const nextHash = `#articulo=${encodeURIComponent(String(item.id))}`;
         if (window.location.hash !== nextHash) {
           history.replaceState(null, "", nextHash);
         }
@@ -1049,7 +1033,6 @@ function formatArticleBody(rawText) {
 
     function closeArticleModal() {
       document.getElementById("article-modal").classList.remove("open");
-      currentModalArticleId = null;
       if (/^#articulo=/i.test(window.location.hash)) {
         history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
       }
@@ -1074,24 +1057,6 @@ function formatArticleBody(rawText) {
       renderArticlesGrid();
       renderMemesGrid();
     }
-
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(shareUrl);
-        } else {
-          const tempInput = document.createElement("input");
-          tempInput.value = shareUrl;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand("copy");
-          document.body.removeChild(tempInput);
-        }
-        statusEl.textContent = `Enlace copiado: ${shareUrl}`;
-      } catch (_) {
-        statusEl.textContent = `Copia este enlace: ${shareUrl}`;
-      }
-      statusEl.classList.remove("hidden");
-    });
 
     document.getElementById("search-input").addEventListener("input", e => {
       searchQuery = e.target.value;
