@@ -566,92 +566,67 @@ function formatArticleBody(rawText) {
 
       if (blocks.length === 0) return "";
 
-      const isBulletLine = l => /^[-*•]\s+/u.test(l);
-      const isNumberedLine = l => /^\d+[.)]\s+/u.test(l);
-      const isQuoteLine = l => /^>\s+/u.test(l);
-
-      const parseNumberedLine = l => {
-        const match = l.match(/^(\d+)[.)]\s+([\s\S]+)$/u);
-        if (!match) return null;
-        return { num: match[1], text: match[2].trim() };
-      };
-
-      const renderNumberedGroup = items => {
-        const rows = items
-          .map(
-            entry =>
-              `<div class="tt-num-item"><span class="tt-num-marker">${escapeHtml(entry.num)}.</span><div>${formatInlineRichText(entry.text)}</div></div>`
-          )
-          .join("");
-        return `<div class="tt-num-list">${rows}</div>`;
-      };
+      const bulletRegex = /^\s*[-*•]\s+/u;
+      const numRegex = /^\s*(\d+)[.)]\s+([\s\S]+)$/u;
+      const quoteRegex = /^\s*>\s+/u;
 
       return blocks.map(block => {
-        const lines = block.split(/\n/).map(l => l.trim()).filter(Boolean);
+        const lines = block.split(/\n/).filter(l => l.trim() !== "");
+        const hasAnyNum = lines.some(l => numRegex.test(l));
 
-        // Pure bullet list
-        if (lines.every(isBulletLine)) {
-          const items = lines
-            .map(l => `<li>${formatInlineRichText(l.replace(/^[-*•]\s+/u, ""))}</li>`)
-            .join("");
-          return `<ul>${items}</ul>`;
-        }
-
-        // Pure numbered list
-        if (lines.every(isNumberedLine)) {
-          const parsed = lines.map(parseNumberedLine).filter(Boolean);
-          return renderNumberedGroup(parsed);
-        }
-
-        // Mixed block containing numbered items
-        if (lines.some(isNumberedLine)) {
+        // If any line in the block starts with a number like "1. " or "2. ", render line-by-line
+        // so every numbered line keeps its exact number from the sheet.
+        if (hasAnyNum) {
           let html = "";
-          let listItems = [];
-          let paraLines = [];
+          let currentListHtml = "";
 
-          const flushPara = () => {
-            if (paraLines.length > 0) {
-              html += `<p>${paraLines.map(formatInlineRichText).join("<br>")}</p>`;
-              paraLines = [];
-            }
-          };
-
-          const flushList = () => {
-            if (listItems.length > 0) {
-              html += renderNumberedGroup(listItems);
-              listItems = [];
+          const flushNumList = () => {
+            if (currentListHtml) {
+              html += `<div class="tt-num-list">${currentListHtml}</div>`;
+              currentListHtml = "";
             }
           };
 
           for (const line of lines) {
-            const parsedNum = parseNumberedLine(line);
-            if (parsedNum) {
-              flushPara();
-              listItems.push(parsedNum);
-            } else if (listItems.length > 0 && !isBulletLine(line) && !isQuoteLine(line)) {
-              listItems[listItems.length - 1].text += " " + line;
+            const numMatch = line.match(numRegex);
+            if (numMatch) {
+              const exactNum = numMatch[1];
+              const itemText = numMatch[2].trim();
+              currentListHtml += `
+                <div class="tt-num-item">
+                  <span class="tt-num-marker">${escapeHtml(exactNum)}.</span>
+                  <div>${formatInlineRichText(itemText)}</div>
+                </div>
+              `;
             } else {
-              flushList();
-              paraLines.push(line);
+              flushNumList();
+              html += `<p>${formatInlineRichText(line.trim())}</p>`;
             }
           }
 
-          flushPara();
-          flushList();
+          flushNumList();
           return html;
         }
 
+        // Pure bullet list
+        if (lines.every(l => bulletRegex.test(l))) {
+          const items = lines
+            .map(l => `<li>${formatInlineRichText(l.replace(bulletRegex, ""))}</li>`)
+            .join("");
+          return `<ul>${items}</ul>`;
+        }
+
         // Indented blockquote (> )
-        if (lines.every(isQuoteLine)) {
+        if (lines.every(l => quoteRegex.test(l))) {
           const quoteHtml = lines
-            .map(l => formatInlineRichText(l.replace(/^>\s+/u, "")))
+            .map(l => formatInlineRichText(l.replace(quoteRegex, "")))
             .join("<br>");
           return `<blockquote>${quoteHtml}</blockquote>`;
         }
 
         // Indented paragraph (>> )
-        if (/^>>\s+/u.test(block)) {
-          const indentedText = block.replace(/^>>\s+/u, "");
+        if (/^\s*>>\s+/u.test(block)) {
+          const indentedText = block.replace(/^\s*>>\s+/u, "");
           const lineHtml = indentedText
             .split(/\n/)
             .map(line => formatInlineRichText(line.trim()))
@@ -661,7 +636,7 @@ function formatArticleBody(rawText) {
 
         // Standard paragraph
         const paraHtml = lines
-          .map(line => formatInlineRichText(line))
+          .map(line => formatInlineRichText(line.trim()))
           .join("<br>");
         return `<p>${paraHtml}</p>`;
       }).join("");
