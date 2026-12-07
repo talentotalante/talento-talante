@@ -359,28 +359,19 @@
   <!-- Article Reader Modal -->
   <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-panel p-6 sm:p-8 pt-8 sm:pt-9">
-      <div class="flex items-start justify-between gap-3 mb-4">
+    <div class="flex items-start justify-between gap-3 mb-4">
         <div class="space-y-1.5 min-w-0">
           <span id="modal-category" class="stamp-badge text-[11px] px-2.5 py-0.5"></span>
           <div id="modal-meta" class="text-xs font-semibold text-zinc-500"></div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            id="share-article-btn"
-            type="button"
-            class="scrap-btn bg-[#FFF9EC] text-zinc-900 font-bold text-xs sm:text-sm px-3 py-1.5"
-          >
-            Copiar enlace
-          </button>
-          <button
-            id="close-article-modal"
-            type="button"
-            aria-label="Cerrar artículo"
-            class="scrap-btn bg-white text-zinc-900 font-bold text-sm px-3 py-1.5"
-          >
-            ✕ Cerrar
-          </button>
-        </div>
+        <button
+          id="close-article-modal"
+          type="button"
+          aria-label="Cerrar artículo"
+          class="scrap-btn bg-white text-zinc-900 font-bold text-sm px-3 py-1.5 shrink-0"
+        >
+          ✕ Cerrar
+        </button>
       </div>
 
       <p id="share-article-status" class="text-xs font-bold text-[#D91E18] mb-2 hidden"></p>
@@ -1025,10 +1016,6 @@ function formatArticleBody(rawText) {
         }
       }
 
-      const shareStatusEl = document.getElementById("share-article-status");
-      shareStatusEl.textContent = "";
-      shareStatusEl.classList.add("hidden");
-
       document.getElementById("modal-category").textContent = item.categoria;
       document.getElementById("modal-meta").textContent =
         `${item.autor}${item.fecha ? " · " + item.fecha : ""} · ${item.tiempo_lectura}`;
@@ -1087,11 +1074,6 @@ function formatArticleBody(rawText) {
       renderArticlesGrid();
       renderMemesGrid();
     }
-
-    document.getElementById("share-article-btn").addEventListener("click", async () => {
-      if (!currentModalArticleId) return;
-      const shareUrl = getArticleShareUrl(currentModalArticleId);
-      const statusEl = document.getElementById("share-article-status");
 
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
