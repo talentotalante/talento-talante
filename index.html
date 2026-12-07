@@ -570,6 +570,22 @@ function formatArticleBody(rawText) {
       const isNumberedLine = l => /^\d+[.)]\s+/u.test(l);
       const isQuoteLine = l => /^>\s+/u.test(l);
 
+      const parseNumberedLine = l => {
+        const match = l.match(/^(\d+)[.)]\s+([\s\S]+)$/u);
+        if (!match) return null;
+        return { num: match[1], text: match[2].trim() };
+      };
+
+      const renderNumberedGroup = items => {
+        const rows = items
+          .map(
+            entry =>
+              `<div class="tt-num-item"><span class="tt-num-marker">${escapeHtml(entry.num)}.</span><div>${formatInlineRichText(entry.text)}</div></div>`
+          )
+          .join("");
+        return `<div class="tt-num-list">${rows}</div>`;
+      };
+
       return blocks.map(block => {
         const lines = block.split(/\n/).map(l => l.trim()).filter(Boolean);
 
@@ -583,13 +599,11 @@ function formatArticleBody(rawText) {
 
         // Pure numbered list
         if (lines.every(isNumberedLine)) {
-          const items = lines
-            .map(l => `<li>${formatInlineRichText(l.replace(/^\d+[.)]\s+/u, ""))}</li>`)
-            .join("");
-          return `<ol>${items}</ol>`;
+          const parsed = lines.map(parseNumberedLine).filter(Boolean);
+          return renderNumberedGroup(parsed);
         }
 
-        // Mixed block containing numbered items (e.g., intro line + 1. ... + 2. ...)
+        // Mixed block containing numbered items
         if (lines.some(isNumberedLine)) {
           let html = "";
           let listItems = [];
@@ -604,18 +618,18 @@ function formatArticleBody(rawText) {
 
           const flushList = () => {
             if (listItems.length > 0) {
-              html += `<ol>${listItems.map(item => `<li>${formatInlineRichText(item)}</li>`).join("")}</ol>`;
+              html += renderNumberedGroup(listItems);
               listItems = [];
             }
           };
 
           for (const line of lines) {
-            if (isNumberedLine(line)) {
+            const parsedNum = parseNumberedLine(line);
+            if (parsedNum) {
               flushPara();
-              listItems.push(line.replace(/^\d+[.)]\s+/u, ""));
+              listItems.push(parsedNum);
             } else if (listItems.length > 0 && !isBulletLine(line) && !isQuoteLine(line)) {
-              // Continuation line attached to the previous numbered item
-              listItems[listItems.length - 1] += " " + line;
+              listItems[listItems.length - 1].text += " " + line;
             } else {
               flushList();
               paraLines.push(line);
