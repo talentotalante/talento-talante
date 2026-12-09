@@ -965,13 +965,47 @@ function formatArticleBody(rawText) {
 
 let showAllMemes = false;
 
+function parseMemeDate(value) {
+  if (!value) return NaN;
+  const str = String(value).trim();
+
+  // Support DD/MM/YYYY or DD-MM-YYYY
+  const dmyMatch = str.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+  if (dmyMatch) {
+    const [, day, month, year] = dmyMatch;
+    return new Date(Number(year), Number(month) - 1, Number(day)).getTime();
+  }
+
+  const parsed = Date.parse(str);
+  return Number.isNaN(parsed) ? NaN : parsed;
+}
+
+function getNewestFirstMemes(items) {
+  // Preserve original sheet row index so bottom rows (newer) win ties or missing dates
+  return items
+    .map((item, idx) => ({ item, idx }))
+    .sort((a, b) => {
+      const timeA = parseMemeDate(a.item.fecha || a.item.fecha_publicacion);
+      const timeB = parseMemeDate(b.item.fecha || b.item.fecha_publicacion);
+
+      if (!Number.isNaN(timeA) && !Number.isNaN(timeB) && timeA !== timeB) {
+        return timeB - timeA;
+      }
+      if (!Number.isNaN(timeA) && Number.isNaN(timeB)) return -1;
+      if (Number.isNaN(timeA) && !Number.isNaN(timeB)) return 1;
+
+      // Fallback: newer rows lower in the Google Sheet appear first
+      return b.idx - a.idx;
+    })
+    .map(entry => entry.item);
+}
+
 function renderMemesGrid() {
   const grid = document.getElementById("memes-grid");
   if (!grid) return;
 
-  const memeItems = articles
-    .filter(a => isMemeItem(a))
-    .sort(compareByNewestDate);
+  const filteredMemes = articles.filter(a => isMemeItem(a));
+  const memeItems = getNewestFirstMemes(filteredMemes);
 
   let toggleBtn = document.getElementById("memes-toggle-btn");
   if (!toggleBtn && grid.parentElement) {
@@ -1027,7 +1061,7 @@ function renderMemesGrid() {
     }
   }
 }
-
+    
     function openArticleModal(id, updateHash = true) {
       const item = articles.find(a => String(a.id) === String(id));
       if (!item) return;
