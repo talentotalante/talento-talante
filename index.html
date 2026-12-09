@@ -963,39 +963,70 @@ function formatArticleBody(rawText) {
       }).join("");
     }
 
-    function renderMemesGrid() {
-      const grid = document.getElementById("memes-grid");
-      const memeItems = articles
-        .filter(a => isMemeItem(a))
-        .sort(compareByNewestDate);
+let showAllMemes = false;
 
-      if (memeItems.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full scrap-card p-6 text-center">
-            <p class="font-hand text-2xl text-zinc-800">Sin memes publicados en la hoja todavía</p>
-          </div>
-        `;
-        return;
-      }
+function renderMemesGrid() {
+  const grid = document.getElementById("memes-grid");
+  if (!grid) return;
 
-      grid.innerHTML = memeItems.map((m, i) => `
-        <article class="scrap-card p-4 relative ${i % 2 === 0 ? "-rotate-1" : "rotate-1"}">
-          <div class="washi-tape ${i === 1 ? "red" : i === 2 ? "mint" : ""}"></div>
-          ${m.imagen_url ? `
-            <img src="${escapeHtml(m.imagen_url)}" alt="${escapeHtml(m.titulo)}" class="w-full h-48 object-contain border-2 border-zinc-900 mb-3" />
-          ` : ""}
-          <p class="font-hand text-2xl text-zinc-900 leading-snug">
-            “${formatInlineRichText(m.pie_meme || m.extracto || m.titulo)}”
-          </p>
-          <div class="mt-2 flex items-center justify-between text-xs text-zinc-500 font-semibold">
-            <span>${escapeHtml(m.autor)}</span>
-            <button type="button" onclick="openArticleModal('${escapeHtml(m.id)}')" class="underline hover:text-[#D91E18]">
-              Abrir
-            </button>
-          </div>
-        </article>
-      `).join("");
+  const memeItems = articles
+    .filter(a => isMemeItem(a))
+    .sort(compareByNewestDate);
+
+  let toggleBtn = document.getElementById("memes-toggle-btn");
+  if (!toggleBtn && grid.parentElement) {
+    toggleBtn = document.createElement("button");
+    toggleBtn.id = "memes-toggle-btn";
+    toggleBtn.type = "button";
+    toggleBtn.className = "mt-6 px-4 py-2 border-2 border-zinc-900 bg-white font-semibold text-sm hover:bg-zinc-100";
+    toggleBtn.addEventListener("click", () => {
+      showAllMemes = !showAllMemes;
+      renderMemesGrid();
+    });
+    grid.insertAdjacentElement("afterend", toggleBtn);
+  }
+
+  if (memeItems.length === 0) {
+    grid.innerHTML = `
+      <div class="col-span-full scrap-card p-6 text-center">
+        <p class="font-hand text-2xl text-zinc-800">Sin memes publicados en la hoja todavía</p>
+      </div>
+    `;
+    if (toggleBtn) toggleBtn.classList.add("hidden");
+    return;
+  }
+
+  const visibleMemes = showAllMemes ? memeItems : memeItems.slice(0, 3);
+
+  grid.innerHTML = visibleMemes.map((m, i) => `
+    <article class="scrap-card p-4 relative ${i % 2 === 0 ? "-rotate-1" : "rotate-1"}">
+      <div class="washi-tape ${i === 1 ? "red" : i === 2 ? "mint" : ""}"></div>
+      ${m.imagen_url ? `
+        <img src="${escapeHtml(m.imagen_url)}" alt="${escapeHtml(m.titulo)}" class="w-full h-48 object-contain border-2 border-zinc-900 mb-3" />
+      ` : ""}
+      <p class="font-hand text-2xl text-zinc-900 leading-snug">
+        “${formatInlineRichText(m.pie_meme || m.extracto || m.titulo)}”
+      </p>
+      <div class="mt-2 flex items-center justify-between text-xs text-zinc-500 font-semibold">
+        <span>${escapeHtml(m.autor)}</span>
+        <button type="button" onclick="openArticleModal('${escapeHtml(m.id)}')" class="underline hover:text-[#D91E18]">
+          Abrir
+        </button>
+      </div>
+    </article>
+  `).join("");
+
+  if (toggleBtn) {
+    if (memeItems.length <= 3) {
+      toggleBtn.classList.add("hidden");
+    } else {
+      toggleBtn.classList.remove("hidden");
+      toggleBtn.textContent = showAllMemes
+        ? "Ver menos"
+        : `Ver más (${memeItems.length - 3} más)`;
     }
+  }
+}
 
     function openArticleModal(id, updateHash = true) {
       const item = articles.find(a => String(a.id) === String(id));
