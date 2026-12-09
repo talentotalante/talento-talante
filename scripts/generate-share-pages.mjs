@@ -91,4 +91,81 @@ function slugifyId(id) {
 }
 
 function buildShareHtml(article, safeId) {
-  const title = article.titulo || `Artículo ${safeId}`; const fullTitle = `${title} -
+  const title = article.titulo || `Artículo ${safeId}`;
+  const fullTitle = `${title} - Talento Talante`;
+  const description =
+    article.extracto ||
+    article.subtitulo ||
+    "Artículo de Talento Talante sobre Recursos Humanos y ámbito laboral.";
+  const shareUrl = `${SITE_BASE_URL}/articulos/${safeId}.html`;
+  const targetUrl = `../index.html#articulo=${encodeURIComponent(safeId)}`;
+  const imageUrl = toAbsoluteUrl(article.imagen_url || article.imagen);
+
+  const imageMetaTags = imageUrl
+    ? [
+        `  <meta property="og:image" content="${escapeHtml(imageUrl)}" />`,
+        `  <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`,
+      ].join("\n")
+    : "";
+
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(fullTitle)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
+  <link rel="canonical" href="${escapeHtml(shareUrl)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Talento Talante" />
+  <meta property="og:url" content="${escapeHtml(shareUrl)}" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+${imageMetaTags}
+  <meta name="twitter:card" content="${imageUrl ? "summary_large_image" : "summary"}" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <script>
+    window.location.replace(${JSON.stringify(targetUrl)});
+  </script>
+</head>
+<body>
+  <p>Abriendo artículo en <a href="${escapeHtml(targetUrl)}">Talento Talante</a>...</p>
+</body>
+</html>
+`;
+}
+
+async function main() {
+  const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Failed to fetch CSV: ${response.status} ${response.statusText}`);
+  }
+
+  const csvText = await response.text();
+  const records = parseCsv(csvText);
+
+  const published = records.filter(
+    (item) => (item.estado || "").toLowerCase() === "publicado"
+  );
+
+  await fs.rm(OUT_DIR, { recursive: true, force: true });
+  await fs.mkdir(OUT_DIR, { recursive: true });
+
+  let count = 0;
+  for (const article of published) {
+    const safeId = slugifyId(article.id);
+    if (!safeId) continue;
+
+    const html = buildShareHtml(article, safeId);
+    await fs.writeFile(path.join(OUT_DIR, `${safeId}.html`), html, "utf8");
+    count++;
+  }
+
+  console.log(`Generated ${count} article share page(s) in ${OUT_DIR}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
